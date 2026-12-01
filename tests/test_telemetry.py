@@ -73,8 +73,8 @@ assert not getattr(openai, "__datadog_patch", False)
 events = []
 original = LLMObs._instance._llmobs_span_event
 
-def capture(span):
-    event = original(span)
+def capture(*args, **kwargs):
+    event = original(*args, **kwargs)
     events.append(event)
     return event
 
@@ -128,8 +128,14 @@ assert llm["metrics"]["cache_read_input_tokens"] == 4
 assert llm["metrics"]["reasoning_output_tokens"] == 2
 assert llm["duration"] > 0
 root = next(e for e in events if e["name"] == "rag.query")
+assert root["metrics"]["rag_top_k"] == 5
+assert root["metrics"]["rag_context_count"] == 1
 children = [e for e in events if e["parent_id"] == root["span_id"]]
 assert {e["name"] for e in children} == {"rag.embed", "rag.search", "rag.generate"}, children
+search = next(e for e in children if e["name"] == "rag.search")
+assert search["metrics"]["rag_context_count"] == 1
+assert search["metrics"]["rag_reranker_max"] == 2.7
+assert search["metrics"]["rag_reranker_min"] == 2.7
 assert all(e["trace_id"] == root["trace_id"] for e in children)
 assert any("rag.cached:True" in e["tags"] for e in events)
 assert any("rag.no_evidence:True" in e["tags"] for e in events)
@@ -159,3 +165,4 @@ print("SDK export verified: hierarchy, tokens, cache, no evidence, errors, no co
         check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
+    assert "LLMObs metric key" not in result.stderr, result.stderr

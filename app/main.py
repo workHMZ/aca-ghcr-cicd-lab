@@ -563,7 +563,7 @@ async def query(
     x_canary_token: Annotated[str | None, Header(alias="X-Canary-Token")] = None,
 ) -> QueryResponse:
     with observe("workflow", "rag.query") as span:
-        annotate(span, tags={"rag.language": req.language}, metrics={"rag.top_k": req.top_k})
+        annotate(span, tags={"rag.language": req.language}, metrics={"rag_top_k": req.top_k})
         response = await _query(req, x_canary_token)
         metadata = response.metadata
         if metadata is not None:
@@ -575,7 +575,7 @@ async def query(
                     "rag.refused": metadata.refused,
                     "rag.no_evidence": not response.contexts,
                 },
-                metrics={"rag.context_count": len(response.contexts)},
+                metrics={"rag_context_count": len(response.contexts)},
             )
         return response
 
@@ -631,9 +631,9 @@ async def _query(req: QueryRequest, x_canary_token: str | None = None) -> QueryR
                 span,
                 tags={"rag.semantic": settings.search_semantic_enabled},
                 metrics={
-                    "rag.context_count": len(contexts),
-                    "rag.reranker_max": max(scores) if scores else None,
-                    "rag.reranker_min": min(scores) if scores else None,
+                    "rag_context_count": len(contexts),
+                    "rag_reranker_max": max(scores) if scores else None,
+                    "rag_reranker_min": min(scores) if scores else None,
                 },
             )
         timings.search_ms = _elapsed_ms(step)

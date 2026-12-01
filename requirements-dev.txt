@@ -2,14 +2,14 @@
 # torch comes from the PyTorch CPU index when installed through uv; plain pip
 # resolves the default build.
 -e .
-httpx==0.28.1
+httpx==0.29.0
 mypy==2.4.1
 pip-audit==2.10.1
-pypdf==7.0.1
+pypdf==7.2.0
 pytest==9.2.0
-pytest-asyncio==1.4.1.post1
+pytest-asyncio==1.5.0
 pytest-cov==7.1.0
 requests==2.34.2
-ruff==0.17.4
+ruff==0.17.6
 sentence-transformers==6.3.0
 torch==2.15.0
