@@ -41,9 +41,9 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  UV_VERSION: 0.13.10
+  UV_VERSION: 0.13.13
   PYTHON_VERSION: 3.14.10
-  TERRAFORM_VERSION: 1.17.2
+  TERRAFORM_VERSION: 1.17.3
   ACTIONLINT_VERSION: 1.7.12
 
 jobs:
@@ -59,7 +59,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: ${{ env.UV_VERSION }}
           enable-cache: true
@@ -263,7 +263,7 @@ jobs:
       - name: Install Cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
-          cosign-release: v3.1.5
+          cosign-release: v3.1.6
 
       - name: Attest the exact candidate digest with its SBOM
         run: |
