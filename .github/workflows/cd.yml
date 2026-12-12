@@ -28,17 +28,19 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  AZURE_RESOURCE_GROUP: rg-genai-student-jp
-  AZURE_CONTAINER_APP_NAME: serverless-rag-api
+  AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-genai-student-jp' }}
+  AZURE_CONTAINER_APP_NAME: ${{ vars.AZURE_CONTAINER_APP_NAME || 'serverless-rag-api' }}
   # Keep in sync with terraform/variables.tf. 0.5 vCPU / 1 GiB fits the ONNX
   # int8 service and triples the free-grant runtime of the old 1.5 vCPU / 3 GiB.
   CONTAINER_CPU: '0.5'
   CONTAINER_MEMORY: 1Gi
-  AZURE_SEARCH_INDEX_NAME: ragdocs-v4
+  AZURE_SEARCH_INDEX_NAME: ${{ vars.AZURE_SEARCH_INDEX_NAME || 'ragdocs-v4' }}
 
 jobs:
   deploy:
     name: Verify and canary deploy
+    # Paused while the Azure lab environment is offline; set repo variable AZURE_CD_ENABLED=true to re-enable.
+    if: vars.AZURE_CD_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: stg

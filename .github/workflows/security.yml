@@ -29,9 +29,6 @@ on:
       - 'uv.lock'
       - 'requirements*.txt'
       - '.env.example'
-  schedule:
-    - cron: '23 20 1 * *'
-      timezone: 'Asia/Tokyo'
   workflow_dispatch:
 
 concurrency:
