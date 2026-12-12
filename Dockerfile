@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1.7
 
-ARG PYTHON_IMAGE=python:3.14.10-slim-bookworm@sha256:e60ad028afdcdd14772a3d46decf0eaf616720f9102aeb4397a2045ff6718c3d
+ARG PYTHON_IMAGE=python:3.14.11-slim-bookworm@sha256:b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7
 
-FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
+FROM ghcr.io/astral-sh/uv:0.13.14@sha256:c27ad011934a5ce853963fef628d402706dac38f6621bf9ccdae416e8fb225e8 AS uv
 FROM ${PYTHON_IMAGE} AS builder
 
 COPY --from=uv /uv /uvx /bin/
@@ -37,14 +37,18 @@ FROM ${PYTHON_IMAGE} AS runtime
 # Apply Debian security fixes released after the pinned Python image was built.
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends --only-upgrade \
+        bsdutils \
+        libblkid1 \
+        libmount1 \
         libpam-modules \
         libpam-modules-bin \
         libpam-runtime \
         libpam0g \
-        libpcre2-8-0 \
-        libzstd1 \
-        perl-base \
-        zlib1g \
+        libsmartcols1 \
+        libuuid1 \
+        mount \
+        util-linux \
+        util-linux-extra \
     && rm -rf /var/lib/apt/lists/*
 
 # Dependencies are installed in the builder. Do not ship unused installers
